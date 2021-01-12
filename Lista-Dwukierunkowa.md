@@ -27,11 +27,17 @@ Przykład użycia listy.
 `
 
 int main(){
+
     atomic_list::Atomic_Blist<int> li;
+
     l.push_front(25);
+
     l.push_back(13);
+
     l.push_back(10);
+
     l.push_back(20);
+
     l.push_back(1);
     
     auto it = std::find(li.begin(), li.end(), 10);
