@@ -23,8 +23,9 @@ void clear() - Metoda czyści listę.
 void insert(iterator,T) - Metoda Tworzy element listy, który będzie się znajdował pomiędzy tym oraz elementem naprawo od niego.
 
 
-***
-` int main(){
+
+` 
+int main(){
 
     atomic_list::Atomic_Blist<int> li;
     // Add an integer to the front of the list
@@ -42,4 +43,5 @@ void insert(iterator,T) - Metoda Tworzy element listy, który będzie się znajd
     }
     std::accumulate(li.begin(), li.end(), 0);
 
-}`
+}
+`
