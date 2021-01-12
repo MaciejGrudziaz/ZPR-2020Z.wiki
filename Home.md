@@ -4,4 +4,4 @@
 ## Hubert Kowalski, Maciej Grudziąż.
 
 
-##Atomowa Lista jedno i dwukierunkowa.
+## Atomowa Lista jedno i dwukierunkowa.
