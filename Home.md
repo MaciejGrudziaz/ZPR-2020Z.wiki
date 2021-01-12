@@ -1,2 +1,7 @@
-Welcome to the ZPR-2020Z wiki!
-Listy Atomowe
+# ZPR Projekt
+
+
+## Hubert Kowalski, Maciej Grudziąż.
+
+
+##Atomowa Lista jedno i dwukierunkowa.
