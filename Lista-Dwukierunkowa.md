@@ -24,9 +24,8 @@ void insert(iterator,T) - Metoda Tworzy element listy, który będzie się znajd
 
 
 
-` 
+`` 
 int main(){
-
     atomic_list::Atomic_Blist<int> li;
     // Add an integer to the front of the list
     l.push_front(25);
@@ -42,6 +41,5 @@ int main(){
         li.insert(it, 42);
     }
     std::accumulate(li.begin(), li.end(), 0);
-
 }
-`
+``
