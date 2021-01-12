@@ -24,8 +24,7 @@ void insert(iterator,T) - Metoda Tworzy element listy, który będzie się znajd
 
 Przykład użycia listy.
 
-` 
-int main(){
+`int main(){
     atomic_list::Atomic_Blist<int> li;
     l.push_front(25);
     l.push_back(13);
