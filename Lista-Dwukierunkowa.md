@@ -1,6 +1,7 @@
 ##  Opis metod Listy dwukierunkowej.
 
-Lista Dwukierunkowa posiada standardowy interfejs.
+Atomic_Blist jest to kontener który pozwala na stałoczasowy dostęp do danych. Pozwala na dodawanie i usuwanie elementów z początku i końca listy. Szybki dostęp do danych wewnątrz listy nie jest obsługiwany. Iterator pozwalana dwukierunkową iteracje elementów. Lista ogranicza dostęp do swoich danych poprzez semafory. Dzięki czemu co wiele wątków może z niej korzystać jednocześnie bez potrzeby implementacji zabezpieczeń przed wyścigami, nadpisywaniem danych przez wątki etc. Lista jest zgodna z typem Container.
+
 ## Przegląd metod listy dwukierunkowej
 
 Atomic_Blist<T>() - Konstruktor Listy dwukierunkowej przyjmuje typ danych T. 
