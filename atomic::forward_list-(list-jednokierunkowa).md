@@ -27,6 +27,14 @@ Blokowanie na liście odbywa się tylko na poziomie sektorów. W tym wypadku je�
 
 W przypadku wielokrotnej próby dostępu do tego samego sektora, lista może zablokować wątek, zwrócić wyjątek bądź przejść bezpośrednio do sektora bez sprawdzania możliwości dostępu (w tym wypadku uzytkownik rezygnuje z bezpiecznej obsługi wielowątkowości).
 
+### Polityki blokowania
+##### Polityki blokowania dostępne są w pliku `atomic/src/thread_policy.h`
+`atomic::exception_policy` rzuca wyjątek `std::runtime_error` przy wielokrotnej próbie dostępu do tego samego sektora
+
+`atomic::lock_policy` blokuje wątek jeśli próbuje on uzyskać dostęp do używanego już sektora
+
+`atomic::ignore_policy` uzyskuje bezpośrdni dostęp do sektora (ignoruje sprawdzenie dostępu, **zachowanie niebezpieczne**)
+
 ### Typy
 typ              | definicja
 -----------------|-----------
@@ -63,5 +71,57 @@ ___
 `cbegin()` zwraca stały itearator na początek listy (nieblokujący)
 
 `end()` zwraca iterator na jeden element za końcem listy
+
 `end() const` zwraca stały iterator na jeden element za końcem listy
+
 `cend()` zwraca stały iterator na jeden element za końcem listy
+___
+`sector_begin()` zwraca iterator na pierwszy sektor
+
+`sector_end()` zwraca iterator na jeden sektor po ostatnim
+
+`sector_count()` ilość sektorów w liście
+
+### Przykłady
+```c++
+atomic::forward_list<int> l1;
+
+l1.push_front(1);
+l1.push_front(2);
+l1.push_front(3);
+
+std::accumulate(l1.begin(), l2.end(), 0);    // returns 6
+
+std::cout << *l1.begin();                    // 3
+
+l1.pop_front();                              // delete one
+l1.clear();                                  // delete all
+
+atomic::forward_list l2(0, 100, 50);         // list with 100 elements of value 0, with two sectors, both size = 50
+
+// create iterator for the first sector
+auto it1 = atomic::forward_list<int>::iterator(l2.sector_begin());
+// create iterator for second sector
+auto it2 = atomic::forward_list<int>::iterator(++l2.sector_begin());
+
+std::thread th1([&](){
+    while(!it1.is_sector_end()) {    // checks if the last element of the sector is reached
+        // perform actions on the first sector
+    }
+});
+
+std::thread th2([&](){
+    while(!it2.is_sector_end()) {    // check if the last element of the sector is reached
+        // perform actions on second sector
+    }
+});
+// both these sectors will be processed concurrently
+
+th1.join();
+th2.join();
+
+atomic::forward_list<std::string> l3({"lorem", "ipsum", "labore", "enim", "doloribus", "sit"});
+
+std::count_if(l3.begin(), l3.end(), [](const std::string& str){ return str.size() == 5; });    // returns 3 
+
+```
