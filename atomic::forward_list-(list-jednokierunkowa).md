@@ -97,7 +97,8 @@ std::cout << *l1.begin();                    // 3
 l1.pop_front();                              // delete one
 l1.clear();                                  // delete all
 
-atomic::forward_list l2(0, 100, 50);         // list with 100 elements of value 0, with two sectors, both size = 50
+atomic::forward_list l2(0, 100, 50);         // list with 100 elements of value 0, 
+                                             // with two sectors, both size = 50
 
 // create iterator for the first sector
 auto it1 = atomic::forward_list<int>::iterator(l2.sector_begin());
