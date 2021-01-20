@@ -15,7 +15,8 @@ std::thread th1([&](){
 });
 
 std::thread th2([&](){
-    processValue(l.begin());          // if the non-const iterator is fetched, the list also blocks it's sector
+    processValue(l.begin());          // when the non-const iterator is fetched, the list also blocks 
+                                      // it's the sector
     l.pop_front();                    // blocks on pop
 });
                                       // data durability is preserved in both threads
